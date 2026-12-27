@@ -1,0 +1,1 @@
+The website https://bharatsetunews.com (about the channel, for the office and marketing). The app is separate: https://app.bharatsetunews.com, in the repo Bharat-Setu-video, folder "website". Edit index.src.html, then run build.py.

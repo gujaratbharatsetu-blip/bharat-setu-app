@@ -1,0 +1,19 @@
+# Takes a changed team or map from the app and rebuilds the website.
+name: Website
+on:
+  schedule: [{cron: '41 */6 * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: [index.src.html, build.py]}
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 build.py
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Team or map changed"
+          git push -q
