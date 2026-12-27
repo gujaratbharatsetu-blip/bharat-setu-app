@@ -94,6 +94,9 @@ footer{background:#fff;border-top:6px solid var(--red);padding-block:30px 44px;f
 <div><h2>સંપર્ક</h2><dl class="ct"><dt>હેડ ઓફિસ</dt><dd>સુરત, ગુજરાત</dd><dt>ફોન અને WhatsApp</dt><dd><a href="https://wa.me/919326358974" target="_blank" rel="noopener">93263 58974</a></dd><dt>સોશિયલ મીડિયા</dt><dd><a href="https://www.youtube.com/@GujaratBharatSetu" target="_blank" rel="noopener">YouTube</a>, <a href="https://www.instagram.com/bharatsetu_gujarat_news/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/1491212284078659" target="_blank" rel="noopener">Facebook</a>, <a href="https://x.com/BharatSetunews" target="_blank" rel="noopener">X</a></dd></dl></div></div></section>
 </main>
 <footer><div class="in"><img src="logo.webp" alt="" width="94" height="70" loading="lazy"><p>ભારત સેતુ ન્યૂઝ ખાનગી ડિજિટલ ન્યૂઝ ચેનલ છે, સરકારી સંસ્થા નથી.</p><a href="https://app.bharatsetunews.com/privacy/">ગોપનીયતા નીતિ</a><p class="en" lang="en">Bharat Setu News is a privately run Gujarati digital news channel with its head office in Surat. It reports local issues from the villages, talukas and districts of Gujarat. For advertising and partnerships, message us on WhatsApp at +91 93263 58974.</p></div></footer>
-<script src="stats.js"></script><script>statPage('','ભારત સેતુ વેબસાઇટ')</script>
+<script src="stats.js"></script><script>statPage('','ભારત સેતુ વેબસાઇટ');
+/* Counts which button was pressed: only its name is sent, never the address or any text. */
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href]');if(!l)return;const h=l.href,t=decodeURIComponent(h);
+ const n=/^https:\/\/app\.bharatsetunews\.com\/#join/.test(h)?'join_button':h==='https://app.bharatsetunews.com/'?'app_button':/wa\.me/.test(h)?(t.includes('જાહેરાત')?'advert_button':t.includes('ગામનું સત્ય')?'tip_button':'whatsapp_button'):/youtube\.com/.test(h)?'youtube_button':/instagram\.com/.test(h)?'instagram_button':/facebook\.com/.test(h)?'facebook_button':/\/\/x\.com/.test(h)?'x_button':'';if(n)stat(n)},true)</script>
 </body>
 </html>
