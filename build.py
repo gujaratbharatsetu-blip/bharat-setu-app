@@ -17,7 +17,7 @@ def home_page(out,app,maps):
         dots+=f'<circle cx="{x}" cy="{y}" r="9"/><text x="{x+a}" y="{y+b}">{d}</text>'
     svg=f'<svg class="map" viewBox="0 0 1000 780" role="img" aria-label="ગુજરાતનો નકશો: સુરતની હેડ ઓફિસ અને પત્રકારોવાળા જિલ્લા">'+''.join(f'<path class="d{" hq" if d==hq else " on" if d in T else ""}" d="{p}"/>' for d,_,_,p in M)+arcs+dots+f'<circle cx="{hx}" cy="{hy}" r="13"/><text class="hq" x="{hx-8}" y="{hy+58}">{hq}</text></svg>'
     ini=lambda n:f'<span class="ini" aria-hidden="true">{n[0]}</span>'
-    b=T[hq][0]; team=f'<div class="boss">{ini(b[0])}<div><b>{b[0]}</b>{b[1]}, હેડ ઓફિસ {hq}</div></div><div class="ppl">'+''.join('<div>'+(f'<img src="team/{m[2]}" alt="" loading="lazy">' if m[2] else ini(m[0]))+f'<b>{m[0]}</b><span>{m[1]}, {d}</span></div>' for d,l in T.items() if d!=hq for m in l)+'</div>'
+    b=T[hq][0]; team=f'<div class="boss">{ini(b[0])}<div><b>{b[0]}</b>{b[1]}, હેડ ઓફિસ {hq}</div></div><div class="ppl">'+''.join('<div>'+(f'<img src="team/{m[2]}" alt="" loading="lazy">' if m[2] else ini(m[0]))+f'<b>{m[0]}</b><span>{m[1]}, {d}</span></div>' for m,d in sorted(((m,d) for d,l in T.items() if d!=hq for m in l),key=lambda x:0 if 'જિલ્લા' in x[0][1] else 1 if 'સહયોગી' in x[0][1] else 2))+'</div>'
     s=open('index.src.html',encoding='utf-8').read()
     for k,v in (('MAP',svg),('TEAM',team)):
         assert f'<!--{k}--><!--/{k}-->' in s; s=s.replace(f'<!--{k}--><!--/{k}-->',v)
